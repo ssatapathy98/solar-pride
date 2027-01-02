@@ -251,9 +251,9 @@ function editX(id,eid){if(!S.e.length)return toast('Add an employee first');cons
 /* ===== UPDATE: scopes, numbering, vendor page, generate, permissions, log, theme ===== */
 COLS.push('r','vp');PK.push('Salary');
 const PFX={p:'PRJ',q:'Q',b:'INV',r:'R',vp:'V'};
-const SCOPES=['Project','Office Expense','Factory Expense','Personal Expense','Staff Salary','Other Income'];
-const CATL={'Project':CATS,'Office Expense':['Rent','Electricity','Internet and phone','Stationery','Fuel','Repairs','Other'],'Factory Expense':['Rent','Power','Machinery','Raw material','Repairs','Other'],'Personal Expense':['Household','Medical','Travel','Other'],'Staff Salary':['Salary','Advance','Breakfast','Lunch','Dinner','Tea/Snacks','Travel','Other'],'Other Income':['Scrap sale','Interest','Other']};
-const PIDV={'Office Expense':'GENERAL','Factory Expense':'FACTORY','Personal Expense':'PERSONAL','Staff Salary':'STAFF PAYMENT','Other Income':'GENERAL'};
+const SCOPES=['Project','Office Expense','Factory Expense','Personal Expense','Staff Salary','GENERAL'];
+const CATL={'Project':CATS,'Office Expense':['Rent','Electricity','Internet and phone','Stationery','Fuel','Repairs','Other'],'Factory Expense':['Rent','Power','Machinery','Raw material','Repairs','Other'],'Personal Expense':['Household','Medical','Travel','Other'],'Staff Salary':['Salary','Advance','Breakfast','Lunch','Dinner','Tea/Snacks','Travel','Other'],'GENERAL':['Scrap sale','Interest','Other']};
+const PIDV={'Office Expense':'GENERAL','Factory Expense':'FACTORY','Personal Expense':'PERSONAL','Staff Salary':'STAFF PAYMENT','GENERAL':'GENERAL'};
 const PL={GENERAL:'Office / General',FACTORY:'Factory','STAFF PAYMENT':'Staff Payment',PERSONAL:'Personal'};
 const AREA={p:'Projects',t:'Ledger',a:'AMC',q:'Quotes',b:'Bills',c:'Company',e:'Staff',x:'Staff payouts',l:'Leads',u:'Customers',s:'Stock',w:'Warranty',r:'Receipts',vp:'Vendor payments',z:'Personal'};
 let VN=null,gdoc=null;
@@ -277,7 +277,7 @@ function form(title,fs,v,save,del){const w=window.ROLE;if(w==='viewer')return to
  FD=()=>{const b=$('#dl');if(b.dataset.s){del();persist();closeM();render()}else{b.dataset.s=1;b.textContent='Tap again to confirm'}}}
 function scopeChg(){const sc=$('#f_scope').value,ty=$('#f_type'),show=(k,on)=>{const l=document.querySelector('label[data-k="'+k+'"]');if(l)l.style.display=on?'':'none'};
  show('pid',sc==='Project');show('emp',sc==='Staff Salary');
- if(sc==='Other Income')ty.value='Income';else if(sc!=='Project')ty.value='Expense';
+ if(sc==='GENERAL')ty.value='Income';else if(sc!=='Project')ty.value='Expense';
  const c=$('#f_cat'),cur=c.value,L=(ty.value==='Income'&&sc==='Project')?MS:(CATL[sc]||[]);
  c.innerHTML=[...new Set([...L,...(cur&&!L.includes(cur)&&sc==='Project'?[]:[])])].map(x=>`<option${x===cur?' selected':''}>${esc(x)}</option>`).join('')}
 /* --- ledger entry with spending-for --- */
